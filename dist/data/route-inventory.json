@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-09-21T17:57:24.393Z",
+  "totalRoutes": 1438,
+  "sitemapCounts": {
+    "wp-sitemap-posts-post-1.xml": 81,
+    "wp-sitemap-posts-page-1.xml": 13,
+    "wp-sitemap-posts-product-1.xml": 1282,
+    "wp-sitemap-taxonomies-category-1.xml": 2,
+    "wp-sitemap-taxonomies-post_tag-1.xml": 2,
+    "wp-sitemap-taxonomies-product_cat-1.xml": 32,
+    "wp-sitemap-taxonomies-product_tag-1.xml": 11,
+    "wp-sitemap-taxonomies-pa_dlina-1.xml": 1,
+    "wp-sitemap-taxonomies-pa_glubina-1.xml": 2,
+    "wp-sitemap-taxonomies-pa_visota-1.xml": 6,
+    "wp-sitemap-users-1.xml": 1
+  },
+  "specialRoutes": [
+    "/cart/",
+    "/checkout/",
+    "/my-account/",
+    "/search/",
+    "/wishlist/"
+  ]
+}
