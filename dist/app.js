@@ -155,10 +155,28 @@ function findCategory(pathname) {
   return [...state.catalog.categories].sort((a, b) => b.path.length - a.path.length).find((item) => clean === item.path || clean.startsWith(item.path));
 }
 
+function categoryBranchIds(category) {
+  const ids = new Set([category.id]);
+  let foundChild = true;
+  while (foundChild) {
+    foundChild = false;
+    state.catalog.categories.forEach((item) => {
+      if (ids.has(item.parent) && !ids.has(item.id)) {
+        ids.add(item.id);
+        foundChild = true;
+      }
+    });
+  }
+  return ids;
+}
+
 function productsForArchive(pathname, params) {
   let items = [...state.catalog.products];
   const category = findCategory(pathname);
-  if (category) items = items.filter((product) => product.categories.some((item) => item.slug === category.slug || item.id === category.id));
+  if (category) {
+    const categoryIds = categoryBranchIds(category);
+    items = items.filter((product) => product.categories.some((item) => categoryIds.has(item.id)));
+  }
   const tag = pathname.match(/^\/product-tag\/([^/]+)\//)?.[1];
   if (tag) items = items.filter((product) => product.tags.some((item) => item.slug === tag));
   const attributeMatch = pathname.match(/^\/(visota|dlina|glubina)\/([^/]+)\//);
